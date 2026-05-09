@@ -1,14 +1,18 @@
 const CACHE = 'herb-catalog-v1';
+
+// Resolve asset URLs relative to the SW scope so the app works at any
+// base path (e.g. GitHub Pages /Herbs/ or a custom domain root /).
+const BASE = self.registration.scope; // always ends with '/'
 const ASSETS = [
-  '/',
-  '/index.html',
-  '/manifest.json',
-  '/css/style.css',
-  '/js/db.js',
-  '/js/photos.js',
-  '/js/app.js',
-  '/icons/icon-192.png',
-  '/icons/icon-512.png',
+  BASE,
+  BASE + 'index.html',
+  BASE + 'manifest.json',
+  BASE + 'css/style.css',
+  BASE + 'js/db.js',
+  BASE + 'js/photos.js',
+  BASE + 'js/app.js',
+  BASE + 'icons/icon-192.png',
+  BASE + 'icons/icon-512.png',
 ];
 
 self.addEventListener('install', (e) => {
@@ -29,7 +33,7 @@ self.addEventListener('fetch', (e) => {
   // Network-first for navigation, cache-first for assets
   if (e.request.mode === 'navigate') {
     e.respondWith(
-      fetch(e.request).catch(() => caches.match('/index.html'))
+      fetch(e.request).catch(() => caches.match(BASE + 'index.html'))
     );
     return;
   }

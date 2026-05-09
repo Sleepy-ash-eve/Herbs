@@ -2,7 +2,7 @@
   "name": "Herb Catalog",
   "short_name": "Herbs",
   "description": "Personal herb catalog — document herbs you find in the wild.",
-  "start_url": "/",
+  "start_url": "./",
   "display": "standalone",
   "background_color": "#f4f1eb",
   "theme_color": "#2d6a4f",
